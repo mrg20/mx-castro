@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MX CASTRO - Ranking Mini GP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #E60000;
+            --dark-bg: #111111;
+            --glass-bg: rgba(20, 20, 20, 0.85);
+            --text-white: #ffffff;
+            --text-grey: #a0a0a0;
+            --gold: #FFD700;
+            --silver: #C0C0C0;
+            --bronze: #CD7F32;
+        }
+
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-white);
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        /* Background Image with Overlay */
+        .bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://www.mxcastro.com/wp-content/uploads/go-x/u/491eaae3-3a31-4f03-ab0c-01d3ddc72463/l0,t497,w1272,h1272/image-1138x1138.jpg');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.95));
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 40px;
+        }
+
+        .logo img {
+            height: 60px;
+        }
+
+        .page-title {
+            text-align: right;
+        }
+
+        .page-title h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin: 0;
+            font-style: italic;
+            letter-spacing: -1px;
+        }
+
+        .page-title span {
+            color: var(--primary-red);
+        }
+
+        .page-title p {
+            margin: 5px 0 0;
+            color: var(--text-grey);
+            font-size: 0.9rem;
+        }
+
+        /* Table Styles */
+        .ranking-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 2px;
+            /* Border effect */
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: var(--text-white);
+        }
+
+        th {
+            text-align: left;
+            padding: 20px;
+            color: var(--text-grey);
+            font-weight: 400;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        td {
+            padding: 20px;
+            vertical-align: middle;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: background 0.2s;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Column Specifics */
+        .col-pos {
+            width: 80px;
+            text-align: center;
+            font-weight: 900;
+            font-size: 1.5rem;
+        }
+
+        .trophy {
+            font-size: 1.5rem;
+        }
+
+        .col-pilot {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .pilot-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background-color: #333;
+        }
+
+        .pilot-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pilot-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .pilot-bike {
+            font-size: 0.8rem;
+            color: var(--text-grey);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .col-time {
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--primary-red);
+            font-family: 'Courier New', monospace;
+            /* Monospaced for numbers */
+            letter-spacing: -1px;
+            text-align: right;
+        }
+
+        .col-date {
+            text-align: right;
+            color: var(--text-grey);
+            font-size: 0.9rem;
+        }
+
+        /* Top 3 Highlighting */
+        tr.rank-1 td {
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.1), transparent);
+        }
+
+        tr.rank-1 .col-pos {
+            color: var(--gold);
+        }
+
+        tr.rank-2 td {
+            background: linear-gradient(90deg, rgba(192, 192, 192, 0.1), transparent);
+        }
+
+        tr.rank-2 .col-pos {
+            color: var(--silver);
+        }
+
+        tr.rank-3 td {
+            background: linear-gradient(90deg, rgba(205, 127, 50, 0.1), transparent);
+        }
+
+        tr.rank-3 .col-pos {
+            color: var(--bronze);
+        }
+
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-title h1 {
+                font-size: 1.8rem;
+            }
+
+            .col-date,
+            .col-bike-header {
+                display: none;
+            }
+
+            /* Hide non-essential columns on mobile */
+            .pilot-bike {
+                display: none;
+            }
+
+            th,
+            td {
+                padding: 15px 10px;
+            }
+
+            .pilot-avatar {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-container">
+        <div class="overlay"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <img src="https://www.mxcastro.com/wp-content/uploads/go-x/u/088e797f-2ef7-40e4-b454-62c0678d6acd/image-455x175.png"
+                    alt="MX Castro Logo">
+            </div>
+            <div class="page-title">
+                <h1>Mini GP <span>Records</span></h1>
+                <p>Top Cronos Evento - Circuito Lleida</p>
+            </div>
+        </header>
+
+        <div class="ranking-container">
+            <table id="rankingTable">
+                <thead>
+                    <tr>
+                        <th class="col-pos">Pos</th>
+                        <th>Piloto</th>
+                        <!-- Moto/Equipo column removed -->
+                        <th style="text-align: right;">Tiempo</th>
+                        <th class="col-date">Fecha</th>
+                    </tr>
+                </thead>
+                <tbody id="rankingBody">
+                    <!-- Dynamic content will be injected here -->
+                    <tr>
+                        <td colspan="4" style="text-align: center; padding: 40px; color: var(--text-grey);">
+                            Cargando datos...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; font-size: 0.8rem; color: #666;">
+            &copy; 2026 MX Castro. All rights reserved.
+        </div>
+    </div>
+
+    <script>
+        // We use a CORS proxy to allow fetching data from Google Sheets when opening the file locally (file://)
+        // Without this, the browser blocks the request for security reasons.
+        const SHEET_ID = '19a8zs-q-31cl0D9seETG7Bl7IMGdAtubeTC5awQcq6g';
+        const GOOGLE_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv`;
+        const CORS_PROXY = 'https://corsproxy.io/?';
+        const SHEET_CSV_URL = CORS_PROXY + encodeURIComponent(GOOGLE_CSV_URL);
+
+        async function rankingData() {
+            try {
+                const response = await fetch(SHEET_CSV_URL);
+                const csvText = await response.text();
+                return parseCSV(csvText);
+            } catch (error) {
+                console.error('Error fetching ranking data:', error);
+                document.querySelector('#rankingBody').innerHTML = `
+                    <tr>
+                        <td colspan="4" style="text-align: center; padding: 20px; color: #ff6b6b;">
+                            Error cargando datos. <br>
+                            <small>${error.message}</small>
+                        </td>
+                    </tr>
+                `;
+                return [];
+            }
+        }
+
+        function parseCSV(csvText) {
+            const lines = csvText.split('\n');
+            const data = [];
+
+            // Regex to handle CSV lines with quoted fields containing commas
+            // e.g. "00:43,8"
+            const csvRegex = /(?:^|,)(?:"([^"]*)"|([^",]*))/g;
+
+            for (const line of lines) {
+                if (!line.trim()) continue;
+
+                const matches = [];
+                let match;
+                // Reset lastIndex for each line
+                csvRegex.lastIndex = 0;
+
+                // We manually execute the regex to capture all fields
+                // This is a simple parser; standard libraries are better but we want zero dependencies here if possible
+                // However, the simple split(',') won't work due to "00:43,8" having a comma
+                // Let's use a simpler approach since we know the structure: Name, "Time", Date
+
+                // Alternative manual parsing for this specific format:
+                // Name is first
+                // Time is quoted string with comma
+                // Date is last
+
+                // Let's try a robust split that respect quotes
+                const parts = [];
+                let current = '';
+                let inQuote = false;
+
+                for (let i = 0; i < line.length; i++) {
+                    const char = line[i];
+                    if (char === '"') {
+                        inQuote = !inQuote;
+                    } else if (char === ',' && !inQuote) {
+                        parts.push(current.trim());
+                        current = '';
+                    } else {
+                        current += char;
+                    }
+                }
+                parts.push(current.trim());
+
+                if (parts.length >= 3) {
+                    // Clean up quotes from time if present (e.g. "00:43,8" -> 00:43,8)
+                    let timeStr = parts[1].replace(/^"|"$/g, '');
+
+                    data.push({
+                        pilot: parts[0],
+                        timeDisplay: timeStr,
+                        timeValue: parseTime(timeStr),
+                        date: parts[2]
+                    });
+                }
+            }
+            return data;
+        }
+
+        function parseTime(timeStr) {
+            // Format is like "00:43,8" or "1:02,5"
+            // We want to convert to milliseconds for sorting
+            // Replace comma with dot for standard parsing if needed, but here it's simple minutes:seconds,tenths
+
+            // Normalize: replace comma with dot
+            const normalized = timeStr.replace(',', '.');
+            const parts = normalized.split(':');
+
+            let minutes = 0;
+            let seconds = 0;
+
+            if (parts.length === 2) {
+                minutes = parseFloat(parts[0]);
+                seconds = parseFloat(parts[1]);
+            } else if (parts.length === 1) {
+                seconds = parseFloat(parts[0]);
+            }
+
+            return (minutes * 60) + seconds;
+        }
+
+        async function initRanking() {
+            const rankingBody = document.getElementById('rankingBody');
+            const data = await rankingData();
+
+            // Sort by time ascending (fastest first)
+            data.sort((a, b) => a.timeValue - b.timeValue);
+
+            rankingBody.innerHTML = '';
+
+            data.forEach((item, index) => {
+                const rank = index + 1;
+                const row = document.createElement('tr');
+
+                // Add rank classes for top 3
+                if (rank <= 3) {
+                    row.classList.add(`rank-${rank}`);
+                }
+
+                // Trophy or number
+                let posContent = rank;
+                if (rank === 1) posContent = '<span class="trophy">🏆</span>';
+
+                // Generate Row HTML
+                row.innerHTML = `
+                    <td class="col-pos">${posContent}</td>
+                    <td>
+                        <div class="col-pilot">
+                            <div class="pilot-info">
+                                <span class="pilot-name">${item.pilot}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="col-time">${item.timeDisplay}</td>
+                    <td class="col-date">${item.date}</td>
+                `;
+
+                rankingBody.appendChild(row);
+            });
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', initRanking);
+    </script>
