@@ -303,9 +303,7 @@
         // We use a CORS proxy to allow fetching data from Google Sheets when opening the file locally (file://)
         // Without this, the browser blocks the request for security reasons.
         const SHEET_ID = '19a8zs-q-31cl0D9seETG7Bl7IMGdAtubeTC5awQcq6g';
-        const GOOGLE_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv`;
-        const CORS_PROXY = 'https://corsproxy.io/?';
-        const SHEET_CSV_URL = CORS_PROXY + encodeURIComponent(GOOGLE_CSV_URL);
+        const SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv`;
 
         async function rankingData() {
             try {
